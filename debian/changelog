@@ -1,3 +1,15 @@
+sleepproxyclient (2.5.0) unstable; urgency=low
+
+  * fix bugs in setting parantheses
+  * move config file from /etc/default to /etc and rename it
+  * use 'or' to set default values even if the sourced vars in 
+  00_sleepproxyclient are not set and therefor exported as empty string, 
+  which in turn leads to not use a default value, because default values 
+  are only set, if the var does NOT exist. 'or' sets the value in both 
+  cases: an empty var and a not existing var
+
+ -- Simone Karin Lehmann <skl@lisanet.de>  Sun, 20 Dec 2026 22:28:34 +0100
+
 sleepproxyclient (2.4.1) unstable; urgency=low
 
   * Fix DEBUG mode
