@@ -1,11 +1,10 @@
 Source: sleepproxyclient
-Section: unknown
+Section: utils
 Priority: optional
-Maintainer: Andreas Weinlein <andreas.dev@weinlein.info>
-Uploaders: Andreas Weinlein <andreas.dev@weinlein.info>
-Build-Depends: debhelper (>=10), python3 (>= 3.9), dh-python
-Homepage: https://github.com/awein/SleepProxyClient
-Standards-Version: 4.0.0
+Maintainer: Simone Karin Lehmann <skl@lisanet.de>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Homepage: https://github.com/lisanet/SleepProxyClient
 
 Package: sleepproxyclient
 Architecture: all
