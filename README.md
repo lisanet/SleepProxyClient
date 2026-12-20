@@ -33,7 +33,7 @@ SleepProxyClient works out of the box on Debian/Ubuntu.
 It's quite easy to install SleepProxyClient on other Linux distributions and UNIX/BSD systems too.
 
 #### Debian / Ubuntu
-Download the package from [releases](https://github.com/awein/SleepProxyClient/releases) and install it using `dpkg -i sleepproxyclient_<version>_all.deb`.
+Download the package from [releases](https://github.com/lisanet/SleepProxyClient/releases) and install it using `dpkg -i sleepproxyclient_<version>_all.deb`.
 Potential issues due to missing dependencies can be resolved by running `apt --fix-broken install` afterwards.
 
 #### Other operating systems
@@ -46,6 +46,11 @@ Just ensure the suspend-script (`sleepproxyclient.sh`) is called before suspendi
 All locally announced services will be discovered via `avahi-browse` automatically - there is no need for manual configuration of services.
 
 #### Setup auto-sleep
+This tools works best with the autoshuddown tool from https://github.com/lisanet/autoshutdowncli so it's
+highly recommended you install this too.
+
+There is an older setup, which is keeped here for reference only:
+
 Create your own, or use the included `checkSleep.sh` script.
 The `checkSleep.sh` script needs to be called periodically to be able to suspend the host by it's own.
 This can be achieved by various means, e.g. by creating a cron job via crontab:
@@ -67,9 +72,9 @@ Some more parameters can be adjusted to fit your needs:
   A common use case for this is to prefer a wired Apple TV over a HomePod with weak WiFi coverage. Both advertise themselves with the same properties. Using this option, and specifying the Apple TV as preferred Sleep Proxy Server, adds additional reliability.
 
 - Lease time (Time to live)  
-	The lease time (or TTL) controls the life time of the mDNS announcement. The host running SleepProxyClient will be woken up be the Sleep Proxy Server after this period to allow it to renew the announcement. The default value is 2 hours.
+	The lease time (or TTL) controls the life time of the mDNS announcement. The host running SleepProxyClient will be woken up be the Sleep Proxy Server after this period to allow it to renew the announcement. The default value is 8 hours.
 
-These settings can be configured via `/etc/default/sleepproxyclient` (or arguments of `sleepproxyclient.py` when called directly).
+These settings can be configured via `/etc/default/sleepproxyclient` 
 	
 ### What's inside
 
